@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>مذكرة عن الصين</title>
+</head>
+<body>
+
+<h1>مذكرة معلومات عن دولة الصين 🇨🇳</h1>
+
+<div id="location"></div>
+<div id="capital"></div>
+<div id="population"></div>
+<div id="language"></div>
+<div id="currency"></div>
+<div id="government"></div>
+<div id="economy"></div>
+
+<button onclick="loadData()">تحديث البيانات</button>
+
+<script>
+function loadData() {
+    fetch('china.json')
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('location').innerText = "📍 الموقع الجغرافي: " + data.location;
+        document.getElementById('capital').innerText = "🏙️ العاصمة: " + data.capital;
+        document.getElementById('population').innerText = "👥 عدد السكان: " + data.population;
+        document.getElementById('language').innerText = "🗣️ اللغة: " + data.language;
+        document.getElementById('currency').innerText = "💰 العملة: " + data.currency;
+        document.getElementById('government').innerText = "🏛️ نظام الحكم: " + data.government;
+        document.getElementById('economy').innerText = "🏭 الاقتصاد: " + data.economy;
+    })
+    .catch(error => console.error("حدث خطأ في تحميل البيانات:", error));
+}
+
+// تحميل البيانات أول مرة عند فتح الصفحة
+window.onload = loadData;
+</script>
+
+</body>
+</html>
